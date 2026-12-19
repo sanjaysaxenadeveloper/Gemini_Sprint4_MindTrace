@@ -1,0 +1,708 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII academic learning profile for a MindTrace AI user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["student", "parent", "teacher", "institution_admin", "super_admin"] },
+        "grade": { "type": "string", "maxLength": 24 },
+        "schoolName": { "type": "string", "maxLength": 120 },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "subjects": { "type": "array", "description": "Enrolled subjects bounded up to 10 items" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "hinglish"] },
+        "academicGoal": { "type": "string", "maxLength": 240 },
+        "xp": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "dailyGoalMinutes": { "type": "number" },
+        "weeklyGoalMinutes": { "type": "number" },
+        "planTier": { "type": "string", "enum": ["free", "premium", "institution"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "grade",
+        "schoolName",
+        "institutionId",
+        "subjects",
+        "preferredLanguage",
+        "academicGoal",
+        "xp",
+        "streakDays",
+        "dailyGoalMinutes",
+        "weeklyGoalMinutes",
+        "planTier",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and consent settings for a MindTrace AI user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "guardianLinkCode": { "type": "string", "maxLength": 32 },
+        "consentGranted": { "type": "boolean" },
+        "highContrast": { "type": "boolean" },
+        "fontScale": { "type": "string", "enum": ["normal", "large", "xlarge"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "guardianLinkCode", "consentGranted", "highContrast", "fontScale", "createdAt", "updatedAt"]
+    },
+    "GuardianLink": {
+      "title": "GuardianLink",
+      "description": "Authorized parent/guardian relationship with a student.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "studentGrade": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "studentUid", "studentName", "studentGrade", "status", "createdAt", "updatedAt"]
+    },
+    "SolutionAnalysis": {
+      "title": "SolutionAnalysis",
+      "description": "Step-by-step evaluation of a student's problem-solving work.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "conceptId": { "type": "string", "maxLength": 80 },
+        "questionText": { "type": "string", "maxLength": 2000 },
+        "studentWorkText": { "type": "string", "maxLength": 4000 },
+        "inputModality": { "type": "string", "enum": ["handwriting", "text", "equation", "pdf", "voice", "diagram"] },
+        "isCorrect": { "type": "boolean" },
+        "firstIncorrectStep": { "type": "number" },
+        "errorCategory": { "type": "string", "maxLength": 60 },
+        "confidence": { "type": "number" },
+        "steps": { "type": "array", "description": "Step evaluations bounded to 15 steps" },
+        "possibleMisconceptions": { "type": "array", "description": "Detected misconception tags bounded to 8 items" },
+        "recommendedIntervention": { "type": "string", "maxLength": 1500 },
+        "nextAction": { "type": "string", "maxLength": 60 },
+        "deterministicCheckNote": { "type": "string", "maxLength": 500 },
+        "teacherOverrideScore": { "type": "number" },
+        "teacherFeedback": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["evaluated", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentUid",
+        "institutionId",
+        "subject",
+        "topic",
+        "conceptId",
+        "questionText",
+        "studentWorkText",
+        "inputModality",
+        "isCorrect",
+        "firstIncorrectStep",
+        "errorCategory",
+        "confidence",
+        "steps",
+        "possibleMisconceptions",
+        "recommendedIntervention",
+        "nextAction",
+        "deterministicCheckNote",
+        "teacherOverrideScore",
+        "teacherFeedback",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MisconceptionRecord": {
+      "title": "MisconceptionRecord",
+      "description": "Tracked conceptual misconception with longitudinal evidence and status.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 80 },
+        "conceptId": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "status": {
+          "type": "string",
+          "enum": ["suspected", "under_investigation", "confirmed", "intervention_in_progress", "resolved", "reappeared"]
+        },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "frequency": { "type": "number" },
+        "confidence": { "type": "number" },
+        "lastObservedQuestion": { "type": "string", "maxLength": 1000 },
+        "diagnosticPrompt": { "type": "string", "maxLength": 1000 },
+        "interventionSummary": { "type": "string", "maxLength": 1000 },
+        "verificationPassed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentUid",
+        "institutionId",
+        "subject",
+        "category",
+        "conceptId",
+        "title",
+        "description",
+        "status",
+        "severity",
+        "frequency",
+        "confidence",
+        "lastObservedQuestion",
+        "diagnosticPrompt",
+        "interventionSummary",
+        "verificationPassed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConceptMastery": {
+      "title": "ConceptMastery",
+      "description": "Student mastery node in the prerequisite knowledge graph.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "conceptId": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "subtopic": { "type": "string", "maxLength": 120 },
+        "masteryScore": { "type": "number" },
+        "evidenceCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["locked", "needs_foundation", "learning", "proficient", "mastered"] },
+        "revisionRecommended": { "type": "boolean" },
+        "lastPracticedLabel": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentUid",
+        "institutionId",
+        "conceptId",
+        "subject",
+        "topic",
+        "subtopic",
+        "masteryScore",
+        "evidenceCount",
+        "status",
+        "revisionRecommended",
+        "lastPracticedLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TutorConversation": {
+      "title": "TutorConversation",
+      "description": "Personalized AI tutor conversation metadata.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "tutorMode": {
+          "type": "string",
+          "enum": ["socratic", "eli10", "visual", "exam_prep", "revision", "doubt_solver", "challenge", "real_life", "voice", "multilingual"]
+        },
+        "subject": { "type": "string", "maxLength": 60 },
+        "language": { "type": "string", "enum": ["en", "hi", "hinglish"] },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "title", "tutorMode", "subject", "language", "summary", "messageCount", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Individual message inside a TutorConversation subcollection.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["student", "tutor"] },
+        "content": { "type": "string", "maxLength": 5000 },
+        "hintLevel": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "studentUid", "sender", "content", "hintLevel", "createdAt"]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Adaptive practice session and Learning DNA behavioral evidence.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "conceptId": { "type": "string", "maxLength": 80 },
+        "difficulty": { "type": "string", "enum": ["beginner", "easy", "intermediate", "advanced", "expert"] },
+        "questionType": { "type": "string", "enum": ["mcq", "numerical", "short_answer", "conceptual"] },
+        "targetMisconceptionId": { "type": "string", "maxLength": 128 },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "hintsUsed": { "type": "number" },
+        "avgTimeSeconds": { "type": "number" },
+        "selfConfidence": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentUid",
+        "institutionId",
+        "subject",
+        "topic",
+        "conceptId",
+        "difficulty",
+        "questionType",
+        "targetMisconceptionId",
+        "totalQuestions",
+        "correctCount",
+        "hintsUsed",
+        "avgTimeSeconds",
+        "selfConfidence",
+        "xpEarned",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Configured online examination or mock test.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "string", "maxLength": 24 },
+        "durationMinutes": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "questionCount": { "type": "number" },
+        "negativeMarking": { "type": "boolean" },
+        "passingPercent": { "type": "number" },
+        "questions": { "type": "array", "description": "Validated exam questions bounded to 25 items" },
+        "visibility": { "type": "string", "enum": ["public", "institution"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "creatorUid",
+        "institutionId",
+        "title",
+        "subject",
+        "grade",
+        "durationMinutes",
+        "maxMarks",
+        "questionCount",
+        "negativeMarking",
+        "passingPercent",
+        "questions",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssessmentAttempt": {
+      "title": "AssessmentAttempt",
+      "description": "Student examination submission and rubric evaluation record.",
+      "type": "object",
+      "properties": {
+        "assessmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 160 },
+        "score": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "readinessEstimate": { "type": "number" },
+        "answersSummary": { "type": "array", "description": "Question evaluation summaries bounded to 25 items" },
+        "teacherReviewed": { "type": "boolean" },
+        "teacherComment": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "assessmentId",
+        "studentUid",
+        "studentName",
+        "institutionId",
+        "subject",
+        "title",
+        "score",
+        "maxMarks",
+        "accuracyPercent",
+        "timeTakenSeconds",
+        "readinessEstimate",
+        "answersSummary",
+        "teacherReviewed",
+        "teacherComment",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyPlanItem": {
+      "title": "StudyPlanItem",
+      "description": "Personalized learning roadmap and study planner activity.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "horizon": { "type": "string", "enum": ["daily", "weekly", "monthly"] },
+        "subject": { "type": "string", "maxLength": 60 },
+        "conceptId": { "type": "string", "maxLength": 80 },
+        "objective": { "type": "string", "maxLength": 500 },
+        "prerequisiteConceptId": { "type": "string", "maxLength": 80 },
+        "durationMinutes": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["beginner", "easy", "intermediate", "advanced", "expert"] },
+        "activityType": { "type": "string", "enum": ["lesson", "practice", "revision", "assessment"] },
+        "dueDateLabel": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentUid",
+        "title",
+        "horizon",
+        "subject",
+        "conceptId",
+        "objective",
+        "prerequisiteConceptId",
+        "durationMinutes",
+        "difficulty",
+        "activityType",
+        "dueDateLabel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TextbookDocument": {
+      "title": "TextbookDocument",
+      "description": "Student-uploaded Personal Textbook document for RAG grounded study.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "string", "maxLength": 24 },
+        "sourceType": { "type": "string", "enum": ["pdf", "text", "image"] },
+        "chunkCount": { "type": "number" },
+        "chapterSummary": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "subject", "grade", "sourceType", "chunkCount", "chapterSummary", "createdAt", "updatedAt"]
+    },
+    "TextbookChunk": {
+      "title": "TextbookChunk",
+      "description": "Indexed chunk and semantic vector embedding for Personal Textbook retrieval.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chunkIndex": { "type": "number" },
+        "pageNumber": { "type": "number" },
+        "content": { "type": "string", "maxLength": 3000 },
+        "embedding": { "type": "array", "description": "Numeric embedding vector bounded up to 3072 dimensions" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docId", "ownerUid", "chunkIndex", "pageNumber", "content", "embedding", "createdAt"]
+    },
+    "StudioArtifact": {
+      "title": "StudioArtifact",
+      "description": "Generated educational material from the Content Studio.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artifactType": {
+          "type": "string",
+          "enum": ["lesson", "notes", "flashcards", "mind_map", "worksheet", "summary", "formula_sheet", "diagram"]
+        },
+        "subject": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "contentMarkdown": { "type": "string", "maxLength": 8000 },
+        "structuredItems": { "type": "array", "description": "Flashcards, nodes, or questions bounded to 20 items" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "artifactType", "subject", "topic", "title", "contentMarkdown", "structuredItems", "createdAt", "updatedAt"]
+    },
+    "Institution": {
+      "title": "Institution",
+      "description": "School or coaching institute tenant organization.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "code": { "type": "string", "maxLength": 32 },
+        "city": { "type": "string", "maxLength": 80 },
+        "board": { "type": "string", "enum": ["CBSE", "ICSE", "State", "IB"] },
+        "campusCount": { "type": "number" },
+        "teacherCount": { "type": "number" },
+        "studentCount": { "type": "number" },
+        "planTier": { "type": "string", "enum": ["free", "premium", "institution"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "code", "city", "board", "campusCount", "teacherCount", "studentCount", "planTier", "createdAt", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Teacher-managed class or coaching batch isolated by institutionId.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "teacherUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 120 },
+        "grade": { "type": "string", "maxLength": 24 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "batchCode": { "type": "string", "maxLength": 32 },
+        "studentCount": { "type": "number" },
+        "weakConcepts": { "type": "array", "description": "Class-wide weak concept IDs bounded to 10 items" },
+        "avgMastery": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "institutionId",
+        "teacherUid",
+        "teacherName",
+        "name",
+        "grade",
+        "subject",
+        "batchCode",
+        "studentCount",
+        "weakConcepts",
+        "avgMastery",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Classroom assignment created by an educator.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "teacherUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "string", "maxLength": 24 },
+        "conceptId": { "type": "string", "maxLength": 80 },
+        "dueDateLabel": { "type": "string", "maxLength": 64 },
+        "maxMarks": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "institutionId", "teacherUid", "title", "subject", "grade", "conceptId", "dueDateLabel", "maxMarks", "status", "createdAt", "updatedAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Moderated collaborative peer study group.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "string", "maxLength": 24 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "challengePrompt": { "type": "string", "maxLength": 1000 },
+        "sharedNote": { "type": "string", "maxLength": 3000 },
+        "memberCount": { "type": "number" },
+        "moderationStatus": { "type": "string", "enum": ["active", "flagged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "creatorUid",
+        "institutionId",
+        "name",
+        "subject",
+        "grade",
+        "topic",
+        "challengePrompt",
+        "sharedNote",
+        "memberCount",
+        "moderationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Super Admin AI orchestration, feature flag, and quota settings.",
+      "type": "object",
+      "properties": {
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "defaultModel": { "type": "string", "maxLength": 80 },
+        "tutorPromptVersion": { "type": "string", "maxLength": 32 },
+        "analyzerPromptVersion": { "type": "string", "maxLength": 32 },
+        "ragEnabled": { "type": "boolean" },
+        "voiceTutorEnabled": { "type": "boolean" },
+        "collaborativeEnabled": { "type": "boolean" },
+        "freeDailyAiLimit": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "updatedByUid",
+        "defaultModel",
+        "tutorPromptVersion",
+        "analyzerPromptVersion",
+        "ragEnabled",
+        "voiceTutorEnabled",
+        "collaborativeEnabled",
+        "freeDailyAiLimit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative and AI safety audit log record.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted platform super-admin membership records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII academic profile for each MindTrace AI user."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII, guardian code, and accessibility preferences."
+    },
+    "/guardian_links/{linkId}": {
+      "schema": { "$ref": "#/entities/GuardianLink" },
+      "description": "Authorized parent-to-child access links."
+    },
+    "/solution_analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/SolutionAnalysis" },
+      "description": "Step-level solution evaluations and teacher review overrides."
+    },
+    "/misconceptions/{misconceptionId}": {
+      "schema": { "$ref": "#/entities/MisconceptionRecord" },
+      "description": "Longitudinal conceptual misconceptions and diagnostic interventions."
+    },
+    "/concept_mastery/{masteryId}": {
+      "schema": { "$ref": "#/entities/ConceptMastery" },
+      "description": "Knowledge graph concept mastery scores and evidence counts."
+    },
+    "/tutor_conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/TutorConversation" },
+      "description": "Personalized AI tutor sessions."
+    },
+    "/tutor_conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Subcollection of messages within a tutor session."
+    },
+    "/practice_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Adaptive practice attempts and Learning DNA telemetry."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Configured online examinations and topic tests."
+    },
+    "/assessment_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/AssessmentAttempt" },
+      "description": "Student examination attempts and rubric scores."
+    },
+    "/study_plans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanItem" },
+      "description": "Adaptive daily, weekly, and monthly learning roadmap items."
+    },
+    "/textbook_documents/{docId}": {
+      "schema": { "$ref": "#/entities/TextbookDocument" },
+      "description": "Uploaded Personal Textbook documents for grounded learning."
+    },
+    "/textbook_documents/{docId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/TextbookChunk" },
+      "description": "Chunked pages and vector embeddings for Personal Textbook RAG."
+    },
+    "/studio_artifacts/{artifactId}": {
+      "schema": { "$ref": "#/entities/StudioArtifact" },
+      "description": "Saved notes, flashcards, formula sheets, and mind maps."
+    },
+    "/institutions/{institutionId}": {
+      "schema": { "$ref": "#/entities/Institution" },
+      "description": "Tenant schools and coaching institutes."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Teacher-managed classrooms and batches."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Classroom assignments created by teachers."
+    },
+    "/study_groups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Moderated peer collaborative study groups."
+    },
+    "/platform_configs/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Super Admin AI model configuration, prompt versions, and feature flags."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable platform and AI operations audit trail."
+    }
+  }
+}

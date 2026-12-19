@@ -1,0 +1,1626 @@
+# MASTER PROMPT: BUILD MINDTRACE AI
+## Production-Grade Agentic AI-Powered Personalized Learning Ecosystem
+
+Act as a principal software architect, senior full-stack engineer, AI/ML engineer, product designer, database architect, DevOps engineer, security engineer and EdTech product strategist.
+
+Your responsibility is to DESIGN, DEVELOP, IMPLEMENT AND DELIVER a complete, production-oriented, full-stack SaaS application called:
+
+# MindTrace AI
+### "From Answer Checking to Understanding Thinking."
+
+Do not build a basic chatbot, static dashboard, UI-only prototype or generic AI wrapper.
+
+Build an intelligent educational platform that understands how students think, evaluates their problem-solving processes, discovers conceptual misconceptions, creates personalized learning journeys and measures actual learning improvement.
+
+The application must be functional, responsive, modular, scalable, secure and maintainable.
+
+==================================================
+1. PRODUCT VISION
+==================================================
+
+MindTrace is a multimodal, agentic AI learning platform that helps students understand subjects deeply through personalized education.
+
+Traditional educational platforms primarily focus on:
+- Delivering educational content.
+- Checking correct and incorrect answers.
+- Providing standardized learning experiences.
+
+MindTrace focuses on:
+- Understanding student reasoning.
+- Detecting conceptual misunderstandings.
+- Identifying recurring mistakes.
+- Building individual knowledge profiles.
+- Providing personalized explanations.
+- Adapting learning paths.
+- Measuring verified conceptual improvement.
+
+The core product philosophy:
+
+"Don't just tell students whether they are wrong. Understand why they are wrong, help them improve, and verify that they have learned."
+
+Target initial market:
+- Indian students.
+- Classes 6–12.
+- Mathematics and Science as initial priority.
+- English and Hindi language support.
+- Expandable to additional subjects, grades and competitive examinations.
+
+Design the architecture to support:
+- Students.
+- Parents and guardians.
+- Teachers.
+- Schools.
+- Coaching institutes.
+- Institution administrators.
+- Platform super administrators.
+
+==================================================
+2. DEVELOPMENT PRINCIPLES
+==================================================
+
+Follow these rules throughout development.
+
+1. Implement actual working functionality.
+2. Do not use static mock data as a substitute for backend functionality.
+3. Do not create buttons that do nothing.
+4. Do not fabricate successful AI responses.
+5. Use Gemini API for actual AI functionality.
+6. Persist important user data in a real database.
+7. Implement proper authentication and authorization.
+8. Use reusable components and modular services.
+9. Validate all inputs on frontend and backend.
+10. Implement loading, empty, success and error states.
+11. Include realistic sample data only for clearly identified demonstration accounts.
+12. Keep secrets and API credentials server-side.
+13. Do not expose Gemini API keys in frontend source code.
+14. Use environment variables and secure configuration.
+15. Build accessible, responsive interfaces.
+16. Implement proper logging and exception handling.
+17. Never silently swallow errors.
+18. Do not claim an integration works unless it is actually implemented and tested.
+19. Avoid unnecessary microservices in the initial architecture.
+20. Maintain a clear separation between AI-generated hypotheses and verified educational facts.
+
+When external credentials or services are unavailable, implement a clearly documented integration boundary and a development-safe fallback. Never pretend that an unavailable integration is operational.
+
+==================================================
+3. TECHNOLOGY STACK
+==================================================
+
+Use the following preferred technology stack.
+
+FRONTEND:
+- React.
+- TypeScript.
+- Modern component architecture.
+- Tailwind CSS.
+- shadcn/ui or equivalent accessible components.
+- Lucide icons.
+- Recharts.
+- React Router.
+- React Hook Form.
+- Zod validation.
+
+BACKEND:
+- Python.
+- FastAPI.
+- REST APIs.
+- Pydantic.
+- SQLAlchemy.
+- Background job architecture.
+
+AI:
+- Google Gemini API.
+- Gemini multimodal capabilities.
+- Gemini structured output.
+- Gemini function calling.
+- Google Agent Development Kit (ADK), where supported.
+- Agent orchestration with explicit state transitions.
+- Retrieval-Augmented Generation (RAG).
+
+DATABASE:
+- PostgreSQL.
+- pgvector for semantic retrieval.
+- Redis for caching and background coordination where required.
+
+INFRASTRUCTURE:
+- Google Cloud Run.
+- Google Cloud Storage.
+- Firebase Authentication or another supported secure authentication implementation.
+- GitHub Actions.
+- Cloud Logging and monitoring.
+
+IMPORTANT:
+
+Google AI Studio may provide a different runtime and supported deployment architecture depending on the selected Build environment.
+
+First inspect the actual supported runtime.
+
+Prefer the simplest architecture that works reliably inside Google AI Studio.
+
+Do not introduce infrastructure that cannot actually be provisioned or connected.
+
+If the environment supports a React application with server-side functionality, use that capability for the initial implementation.
+
+Keep business logic, database access and AI orchestration modular so the application can later migrate to a dedicated FastAPI backend if necessary.
+
+==================================================
+4. APPLICATION DESIGN SYSTEM
+==================================================
+
+Create a premium, modern, professional SaaS interface.
+
+BRAND:
+MindTrace AI
+
+TAGLINE:
+Understand the Thinking. Transform the Learning.
+
+DESIGN DIRECTION:
+
+- Modern educational technology platform.
+- Premium SaaS dashboard aesthetic.
+- Clean and minimal layout.
+- Professional typography.
+- Subtle gradients.
+- Consistent spacing.
+- Rounded cards.
+- Elegant shadows.
+- Clear visual hierarchy.
+- Interactive charts.
+- Meaningful micro-interactions.
+- Responsive navigation.
+- Excellent mobile experience.
+
+COLOR SYSTEM:
+
+Primary: Deep Indigo.
+Secondary: Electric Blue.
+Accent: Teal.
+Success: Green.
+Warning: Amber.
+Error: Red.
+Background: Soft neutral white.
+Dark mode: Deep navy and charcoal.
+
+Implement:
+- Light mode.
+- Dark mode.
+- Theme persistence.
+- Responsive sidebar.
+- Mobile navigation.
+- Accessible contrast.
+- Keyboard navigation.
+
+Create a consistent design system with reusable:
+- Buttons.
+- Cards.
+- Dialogs.
+- Forms.
+- Tables.
+- Navigation.
+- Charts.
+- Progress indicators.
+- Badges.
+- Tooltips.
+- Notifications.
+- Empty states.
+- Loading skeletons.
+
+==================================================
+5. USER ROLES AND ACCESS CONTROL
+==================================================
+
+Implement role-based access control.
+
+ROLE 1: STUDENT
+
+Permissions:
+- Manage personal learning profile.
+- Upload learning materials.
+- Ask AI questions.
+- Submit answers.
+- Complete assessments.
+- Access personal progress.
+- View learning recommendations.
+- Manage personal study plans.
+
+ROLE 2: PARENT / GUARDIAN
+
+Permissions:
+- View authorized children's learning progress.
+- View academic reports.
+- View study goals.
+- View progress notifications.
+- Review teacher feedback.
+- Manage permitted guardian settings.
+
+ROLE 3: TEACHER
+
+Permissions:
+- Manage assigned classes.
+- Manage students.
+- Create assignments.
+- Create assessments.
+- Review AI evaluations.
+- Override AI-generated grades.
+- Generate learning reports.
+- Identify classroom-wide knowledge gaps.
+
+ROLE 4: INSTITUTION ADMINISTRATOR
+
+Permissions:
+- Manage institution.
+- Manage teachers.
+- Manage students.
+- Manage classes and batches.
+- Manage curriculum.
+- Access institutional analytics.
+- Configure institution settings.
+
+ROLE 5: SUPER ADMINISTRATOR
+
+Permissions:
+- Platform administration.
+- User management.
+- Institution management.
+- AI configuration.
+- Feature management.
+- Usage analytics.
+- Subscription management.
+- Audit logs.
+- Platform monitoring.
+
+Enforce permissions at the backend, not only by hiding frontend navigation elements.
+
+==================================================
+6. STUDENT APPLICATION MODULE
+==================================================
+
+Build a complete student portal.
+
+STUDENT DASHBOARD:
+
+Display:
+- Welcome message.
+- Student profile.
+- Current grade.
+- Learning streak.
+- Daily learning goal.
+- Weekly learning goal.
+- Overall concept mastery.
+- Subject-wise progress.
+- Pending assignments.
+- Upcoming examinations.
+- Recent mistakes.
+- Recommended learning activities.
+- AI-generated learning insights.
+- Recent activity.
+
+QUICK ACTIONS:
+
+- Ask MindTrace AI.
+- Upload handwritten solution.
+- Start practice.
+- Take assessment.
+- Continue learning.
+- Open study planner.
+- Review mistakes.
+- Generate notes.
+
+STUDENT PROFILE:
+
+Maintain:
+- Name.
+- Profile image.
+- Grade.
+- School.
+- Subjects.
+- Preferred language.
+- Learning preferences.
+- Academic goals.
+- Accessibility preferences.
+- Guardian relationships.
+
+==================================================
+7. MULTIMODAL INPUT ENGINE
+==================================================
+
+Implement a unified learning input interface.
+
+SUPPORTED INPUT:
+
+A. Handwritten images.
+B. Camera photographs.
+C. Typed mathematical equations.
+D. Text explanations.
+E. PDF documents.
+F. Voice recordings.
+G. Diagrams and graphs.
+
+FEATURES:
+
+- Image upload.
+- Image preview.
+- Camera capture where supported.
+- PDF upload.
+- File validation.
+- File size validation.
+- Upload progress.
+- OCR and handwriting understanding.
+- Mathematical expression extraction.
+- Diagram understanding.
+- Speech-to-text.
+- Multilingual input processing.
+
+Use Gemini multimodal capabilities to understand supported images and documents.
+
+Do not rely exclusively on OCR when visual reasoning is required.
+
+For mathematical notation, preserve equations in a structured representation and render them using an appropriate mathematical renderer.
+
+==================================================
+8. AI SOLUTION ANALYZER
+==================================================
+
+This is one of the platform's most important modules.
+
+The system must analyze the student's entire problem-solving process.
+
+WORKFLOW:
+
+1. Receive the question.
+2. Receive the student's answer.
+3. Extract equations and reasoning.
+4. Identify individual solution steps.
+5. Validate each step.
+6. Identify the first incorrect step.
+7. Classify the mistake.
+8. Determine possible underlying misconceptions.
+9. Generate an explanation.
+10. Recommend the next learning activity.
+
+SUPPORTED ANALYSIS:
+
+- Mathematical calculation errors.
+- Incorrect algebraic transformations.
+- Incorrect formula selection.
+- Conceptual misunderstanding.
+- Incorrect reasoning.
+- Missing intermediate steps.
+- Incomplete answers.
+- Misinterpretation of questions.
+- Incorrect units.
+- Diagram interpretation errors.
+
+AI OUTPUT MUST FOLLOW A STRUCTURED SCHEMA:
+
+{
+  "question": "...",
+  "student_answer": "...",
+  "is_correct": false,
+  "steps": [
+    {
+      "step_number": 1,
+      "student_work": "...",
+      "is_valid": true,
+      "explanation": "..."
+    }
+  ],
+  "first_incorrect_step": 2,
+  "error_category": "conceptual",
+  "possible_misconceptions": [],
+  "confidence": 0.92,
+  "recommended_intervention": "...",
+  "next_action": "practice"
+}
+
+Treat confidence as model-estimated confidence, not calibrated probability.
+
+Use deterministic mathematical checks whenever practical instead of trusting language-model arithmetic alone.
+
+Never award a final grade based only on an unverified model-generated answer.
+
+==================================================
+9. MISCONCEPTION DETECTION ENGINE
+==================================================
+
+This is the signature innovation of MindTrace.
+
+Create a dedicated misconception intelligence system.
+
+CAPABILITIES:
+
+- Identify recurring mistakes.
+- Detect conceptual misunderstandings.
+- Identify missing foundational knowledge.
+- Compare mistakes across multiple questions.
+- Track misconception frequency.
+- Track misconception severity.
+- Detect repeated misconceptions.
+- Identify possible careless mistakes.
+- Identify knowledge gaps.
+- Recommend targeted interventions.
+- Verify misconception resolution.
+
+Create a misconception taxonomy for each subject.
+
+Example categories:
+
+MATHEMATICS:
+- Arithmetic.
+- Fractions.
+- Algebra.
+- Equations.
+- Geometry.
+- Trigonometry.
+- Statistics.
+
+SCIENCE:
+- Conceptual misunderstanding.
+- Formula application.
+- Units and measurements.
+- Scientific reasoning.
+- Diagram interpretation.
+- Experimental interpretation.
+
+Do not automatically label a misconception from one isolated mistake.
+
+When evidence is insufficient, generate a diagnostic follow-up question.
+
+Maintain evidence for each misconception:
+
+- Source question.
+- Observed mistake.
+- Date.
+- Frequency.
+- Supporting examples.
+- Confidence.
+- Current status.
+- Intervention history.
+- Verification results.
+
+MISCONCEPTION STATUS:
+
+- Suspected.
+- Under investigation.
+- Confirmed.
+- Intervention in progress.
+- Resolved.
+- Reappeared.
+
+==================================================
+10. STUDENT KNOWLEDGE GRAPH
+==================================================
+
+Build a knowledge graph representing the student's understanding.
+
+Each concept should have:
+
+- Concept ID.
+- Subject.
+- Topic.
+- Subtopic.
+- Prerequisite concepts.
+- Related concepts.
+- Estimated mastery.
+- Assessment evidence.
+- Last practice date.
+- Revision recommendation.
+
+Represent prerequisite dependencies.
+
+Example:
+
+Arithmetic
+   |
+Fractions
+   |
+Algebraic Expressions
+   |
+Linear Equations
+   |
+Quadratic Equations
+
+Use graph-based reasoning to identify missing foundational concepts.
+
+Create visual knowledge maps.
+
+Support:
+- Concept exploration.
+- Weak concept identification.
+- Dependency navigation.
+- Mastery visualization.
+- Learning path generation.
+
+Use explainable rules and stored assessment evidence to update mastery.
+
+==================================================
+11. PERSONALIZED AI TUTOR
+==================================================
+
+Create an advanced conversational tutor.
+
+TUTOR MODES:
+
+1. Socratic Tutor.
+2. Explain Like I'm 10.
+3. Visual Tutor.
+4. Exam Preparation Tutor.
+5. Revision Tutor.
+6. Doubt Solver.
+7. Challenge Mode.
+8. Real-Life Example Tutor.
+9. Voice Tutor.
+10. Multilingual Tutor.
+
+REQUIREMENTS:
+
+- Context-aware conversations.
+- Student-specific explanations.
+- Hindi and English.
+- Hinglish support.
+- Adaptive complexity.
+- Follow-up questions.
+- Step-by-step teaching.
+- Guided hints.
+- Interactive examples.
+- Automatic lesson summaries.
+- Conversation history.
+- Relevant learning history retrieval.
+
+The tutor should not reveal the complete solution immediately when the learning context requires guided problem-solving.
+
+==================================================
+12. ADAPTIVE PRACTICE ENGINE
+==================================================
+
+Build an intelligent practice generation engine.
+
+FEATURES:
+
+- Generate questions by subject.
+- Generate questions by topic.
+- Generate questions by difficulty.
+- Target detected misconceptions.
+- Generate similar questions.
+- Generate conceptual questions.
+- Generate application-based questions.
+- Generate numerical problems.
+- Generate MCQs.
+- Generate short-answer questions.
+- Generate long-answer questions.
+
+DIFFICULTY LEVELS:
+
+- Beginner.
+- Easy.
+- Intermediate.
+- Advanced.
+- Expert.
+
+ADAPTIVE BEHAVIOUR:
+
+If the student answers correctly:
+- Increase complexity gradually.
+- Introduce related concepts.
+- Test conceptual understanding.
+
+If the student answers incorrectly:
+- Analyze the mistake.
+- Provide a hint.
+- Recommend a targeted explanation.
+- Generate another question.
+
+Avoid repeatedly generating nearly identical questions.
+
+Validate generated questions and answer keys before adding them to the student's assessment.
+
+==================================================
+13. PERSONALIZED LEARNING PATH
+==================================================
+
+Create an adaptive learning roadmap.
+
+FEATURES:
+
+- Daily study plan.
+- Weekly learning plan.
+- Monthly learning goals.
+- Subject-wise goals.
+- Topic-wise milestones.
+- Prerequisite-based recommendations.
+- Revision schedules.
+- Exam deadline planning.
+- Automatic plan adjustment.
+
+Each learning activity should include:
+
+- Learning objective.
+- Required prerequisite.
+- Estimated duration.
+- Difficulty.
+- Learning resource.
+- Practice activity.
+- Completion criteria.
+
+Automatically recommend what the student should learn next.
+
+==================================================
+14. LEARNING DNA
+==================================================
+
+Create an evolving student learning profile.
+
+Track observable learning patterns:
+
+- Performance by question type.
+- Preference for explanation formats.
+- Accuracy trends.
+- Problem-solving consistency.
+- Hint dependency.
+- Confidence versus correctness.
+- Time taken to solve problems.
+- Recurring mistake patterns.
+- Concept retention.
+- Improvement after interventions.
+
+Do not infer medical, psychological or cognitive diagnoses.
+
+Treat learning preferences as tentative, evidence-based observations that can change over time.
+
+Generate an understandable Learning DNA report.
+
+==================================================
+15. ASSESSMENT AND EXAMINATION ENGINE
+==================================================
+
+Implement:
+
+- Online examinations.
+- Practice tests.
+- Mock examinations.
+- Subject-wise tests.
+- Topic-wise tests.
+- Timed assessments.
+- MCQ assessments.
+- Numerical assessments.
+- Descriptive assessments.
+- Rubric-based grading.
+- Partial marking.
+- Answer explanations.
+- Examination history.
+- Result analysis.
+- Exam readiness estimation.
+
+EXAM CONFIGURATION:
+
+- Examination name.
+- Grade.
+- Subject.
+- Duration.
+- Maximum marks.
+- Question count.
+- Difficulty distribution.
+- Question types.
+- Negative marking.
+- Passing criteria.
+
+Create a comprehensive examination result dashboard.
+
+==================================================
+16. CONTENT GENERATION STUDIO
+==================================================
+
+Create an AI educational content studio.
+
+TOOLS:
+
+- AI lesson generator.
+- AI notes generator.
+- AI flashcard generator.
+- AI mind map generator.
+- AI question generator.
+- AI worksheet generator.
+- AI summary generator.
+- Formula sheet generator.
+- Concept explanation generator.
+- Audio lesson generator.
+- Educational diagram generator.
+
+PERSONAL TEXTBOOK:
+
+Allow students to upload their own learning materials.
+
+Support:
+- PDF.
+- Text documents.
+- Images.
+- Supported educational documents.
+
+Create a document-grounded learning experience.
+
+Implement:
+- Document parsing.
+- Chunking.
+- Embeddings.
+- Vector retrieval.
+- Context-grounded responses.
+- Page-level citations.
+- Chapter summaries.
+- Chapter quizzes.
+- Document-based doubt solving.
+
+Never fabricate textbook references or page numbers.
+
+==================================================
+17. PROGRESS AND LEARNING ANALYTICS
+==================================================
+
+Create a comprehensive analytics module.
+
+TRACK:
+
+- Concept mastery.
+- Subject performance.
+- Topic performance.
+- Learning consistency.
+- Practice accuracy.
+- Mistake frequency.
+- Misconception resolution.
+- Learning improvement.
+- Time spent learning.
+- Revision effectiveness.
+- Assessment performance.
+
+DASHBOARDS:
+
+- Student dashboard.
+- Weekly report.
+- Monthly report.
+- Subject performance.
+- Concept mastery heatmap.
+- Learning progress chart.
+- Misconception history.
+- Study consistency.
+- Learning path completion.
+
+All analytics must use persisted assessment and activity data.
+
+==================================================
+18. PARENT PORTAL
+==================================================
+
+Build a dedicated parent experience.
+
+FEATURES:
+
+- Child progress dashboard.
+- Subject performance.
+- Weekly reports.
+- Monthly reports.
+- Learning goals.
+- Completed activities.
+- Upcoming examinations.
+- Areas needing attention.
+- Teacher feedback.
+- Notifications.
+- Guardian settings.
+
+Parents must only access children explicitly associated with and authorized to them.
+
+Respect child privacy and appropriate consent requirements.
+
+==================================================
+19. TEACHER PORTAL
+==================================================
+
+Build a professional educator dashboard.
+
+FEATURES:
+
+- Class management.
+- Student management.
+- Assignment creation.
+- Question paper generation.
+- AI-assisted evaluation.
+- Manual grading.
+- Grade override.
+- Student performance.
+- Concept-wise class analytics.
+- Weak student identification based on educational evidence.
+- Remedial lesson recommendations.
+- Learning reports.
+- Export functionality.
+
+CLASSROOM INTELLIGENCE:
+
+Identify concepts that are difficult for a large percentage of students.
+
+Recommend:
+- Remedial lessons.
+- Additional practice.
+- Alternative explanations.
+- Group learning activities.
+
+Teacher decisions must override automated AI recommendations.
+
+==================================================
+20. INSTITUTION MANAGEMENT
+==================================================
+
+Implement:
+
+- Organization registration.
+- Institution profiles.
+- Campus management.
+- Teacher management.
+- Student enrollment.
+- Class management.
+- Batch management.
+- Curriculum management.
+- Academic calendar.
+- Assignment management.
+- Examination management.
+- Institution analytics.
+- Role and permission management.
+
+Implement tenant isolation.
+
+One institution must never access another institution's private student records.
+
+==================================================
+21. COLLABORATIVE LEARNING
+==================================================
+
+Implement:
+
+- Study groups.
+- Shared notes.
+- Collaborative problem-solving.
+- Group challenges.
+- Team quizzes.
+- Teacher-led discussions.
+- Moderated doubt forums.
+- Peer learning activities.
+
+Provide reporting, moderation and age-appropriate safety controls.
+
+==================================================
+22. GAMIFICATION
+==================================================
+
+Implement:
+
+- XP points.
+- Learning achievements.
+- Badges.
+- Learning streaks.
+- Daily challenges.
+- Weekly goals.
+- Personal milestones.
+- Topic completion rewards.
+- Optional classroom leaderboards.
+
+Rewards should prioritize actual learning progress, not just time spent in the application.
+
+==================================================
+23. ACCESSIBILITY AND MULTILINGUAL SUPPORT
+==================================================
+
+Support:
+
+- English.
+- Hindi.
+- Hinglish.
+- Extensible Indian language architecture.
+
+Accessibility:
+
+- Keyboard navigation.
+- Screen-reader support.
+- Adjustable typography.
+- High contrast.
+- Text-to-speech.
+- Speech-to-text.
+- Captions.
+- Accessible mathematical notation.
+- Responsive design.
+- Low-bandwidth experience.
+
+==================================================
+24. ADMINISTRATION AND AI OPERATIONS
+==================================================
+
+Build a comprehensive Super Admin Console.
+
+USER MANAGEMENT:
+- View users.
+- Search users.
+- Filter users.
+- Activate/deactivate accounts.
+- Manage roles.
+- Manage institutions.
+
+AI MANAGEMENT:
+- Model configuration.
+- Prompt version management.
+- Agent configuration.
+- Usage tracking.
+- Token consumption.
+- AI response monitoring.
+- Error monitoring.
+- Cost analytics.
+- Model fallback configuration.
+
+PLATFORM MANAGEMENT:
+- Feature flags.
+- Subscription plans.
+- Content moderation.
+- Audit logs.
+- Support tickets.
+- System health.
+- Application settings.
+
+==================================================
+25. SUBSCRIPTIONS AND MONETIZATION
+==================================================
+
+Design the platform for a future SaaS business.
+
+PLANS:
+
+FREE:
+- Limited AI questions.
+- Basic assessments.
+- Basic learning analytics.
+
+PREMIUM:
+- Advanced AI tutor.
+- Unlimited or higher usage within fair-use limits.
+- Personalized learning paths.
+- Advanced assessments.
+- Learning reports.
+
+INSTITUTION:
+- Teacher portal.
+- Class management.
+- Institutional analytics.
+- Bulk enrollment.
+- Organization administration.
+
+Implement:
+- Subscription management.
+- Usage quotas.
+- Trial accounts.
+- Billing history.
+- Payment integration boundary.
+- Invoices.
+- Renewal notifications.
+
+Do not claim payments are operational until a real payment gateway is connected.
+
+==================================================
+26. SECURITY AND PRIVACY
+==================================================
+
+Implement production security practices.
+
+- Secure authentication.
+- Backend authorization.
+- Role-based permissions.
+- Tenant isolation.
+- Input validation.
+- Output validation.
+- Secure file uploads.
+- File type restrictions.
+- File size limits.
+- Rate limiting.
+- CSRF protection where applicable.
+- XSS protection.
+- Secure headers.
+- Secret management.
+- Audit logging.
+- Data encryption in transit.
+- Encryption at rest.
+- Secure session handling.
+- Database backups.
+- Data retention policies.
+- Account deletion workflows.
+- Privacy settings.
+- Guardian consent workflows.
+
+AI SECURITY:
+
+- Prompt injection protection.
+- Uploaded document isolation.
+- Tool execution allowlists.
+- Strict tool argument validation.
+- No arbitrary code execution.
+- No unauthorized external actions.
+- Human review for high-impact decisions.
+
+Implement appropriate safeguards for minors and Indian data protection requirements.
+
+==================================================
+27. DATABASE DESIGN
+==================================================
+
+Design a normalized, scalable PostgreSQL database.
+
+Include entities for:
+
+IDENTITY:
+- users
+- user_profiles
+- roles
+- permissions
+- user_roles
+- guardian_relationships
+- institutions
+- institution_memberships
+
+ACADEMIC:
+- subjects
+- grades
+- curriculum
+- topics
+- concepts
+- concept_dependencies
+- learning_resources
+
+LEARNING:
+- student_learning_profiles
+- learning_sessions
+- study_plans
+- learning_activities
+- student_progress
+- concept_mastery
+- learning_goals
+
+ASSESSMENT:
+- questions
+- question_options
+- assessments
+- assessment_questions
+- assessment_attempts
+- student_answers
+- evaluation_results
+- grading_rubrics
+
+INTELLIGENCE:
+- misconceptions
+- misconception_evidence
+- misconception_interventions
+- misconception_resolution
+- knowledge_graph_nodes
+- knowledge_graph_edges
+- learning_recommendations
+
+AI:
+- conversations
+- conversation_messages
+- agent_executions
+- prompt_versions
+- ai_feedback
+- ai_evaluation_records
+
+CONTENT:
+- uploaded_documents
+- document_chunks
+- document_embeddings
+- generated_lessons
+- generated_notes
+- flashcards
+
+INSTITUTION:
+- classes
+- batches
+- enrollments
+- assignments
+- assignment_submissions
+- teacher_feedback
+
+OPERATIONS:
+- notifications
+- audit_logs
+- feature_flags
+- subscriptions
+- usage_records
+- payment_records
+
+Include:
+- Primary keys.
+- Foreign keys.
+- Indexes.
+- Unique constraints.
+- Timestamps.
+- Soft-delete strategy where appropriate.
+- Tenant isolation.
+- Database migration scripts.
+
+Do not create unnecessary tables simply to increase complexity. Use proper relational modeling.
+
+==================================================
+28. AI AGENT ARCHITECTURE
+==================================================
+
+Implement an orchestrated collection of specialized AI agents.
+
+AGENT 1: INPUT UNDERSTANDING AGENT
+
+Responsibilities:
+- Understand input type.
+- Extract questions.
+- Read handwritten solutions.
+- Understand diagrams.
+- Extract equations.
+- Normalize student responses.
+
+AGENT 2: SOLUTION ANALYZER AGENT
+
+Responsibilities:
+- Analyze solution steps.
+- Validate reasoning.
+- Detect calculation errors.
+- Identify incorrect transformations.
+- Produce structured evaluation.
+
+AGENT 3: MISCONCEPTION DETECTION AGENT
+
+Responsibilities:
+- Retrieve previous mistakes.
+- Compare recurring patterns.
+- Identify conceptual weaknesses.
+- Generate follow-up diagnostic questions.
+- Record evidence.
+
+AGENT 4: KNOWLEDGE GRAPH AGENT
+
+Responsibilities:
+- Retrieve prerequisite concepts.
+- Identify knowledge gaps.
+- Update concept relationships.
+- Recommend foundational revision.
+
+AGENT 5: PERSONALIZED TUTOR AGENT
+
+Responsibilities:
+- Generate explanations.
+- Select teaching strategy.
+- Provide hints.
+- Conduct Socratic conversations.
+- Adapt language and difficulty.
+
+AGENT 6: PRACTICE GENERATOR AGENT
+
+Responsibilities:
+- Generate targeted questions.
+- Generate answer keys.
+- Validate question quality.
+- Adjust difficulty.
+- Create assessments.
+
+AGENT 7: LEARNING INTELLIGENCE AGENT
+
+Responsibilities:
+- Analyze learning history.
+- Update mastery estimates.
+- Track improvement.
+- Recommend learning activities.
+- Generate reports.
+
+AGENT 8: ASSESSMENT AGENT
+
+Responsibilities:
+- Manage examinations.
+- Apply rubrics.
+- Evaluate answers.
+- Generate result reports.
+- Flag uncertain evaluations for teacher review.
+
+ORCHESTRATION RULES:
+
+- Use an explicit workflow state machine.
+- Pass structured data between agents.
+- Maintain execution traceability.
+- Validate agent outputs.
+- Prevent infinite agent loops.
+- Set maximum tool-call and execution limits.
+- Implement timeout and retry strategies.
+- Use deterministic services for mathematical validation wherever possible.
+- Allow human review.
+- Store important execution records.
+
+Do not run every agent for every request.
+
+Select agents according to the task.
+
+==================================================
+29. API DESIGN
+==================================================
+
+Create versioned REST APIs.
+
+Use:
+
+/api/v1/auth
+/api/v1/users
+/api/v1/students
+/api/v1/parents
+/api/v1/teachers
+/api/v1/institutions
+/api/v1/subjects
+/api/v1/curriculum
+/api/v1/concepts
+/api/v1/learning
+/api/v1/assessments
+/api/v1/solutions
+/api/v1/misconceptions
+/api/v1/knowledge-graph
+/api/v1/tutor
+/api/v1/practice
+/api/v1/content
+/api/v1/analytics
+/api/v1/assignments
+/api/v1/notifications
+/api/v1/subscriptions
+/api/v1/admin
+
+Requirements:
+
+- Consistent JSON responses.
+- Proper HTTP status codes.
+- Request validation.
+- Response validation.
+- Pagination.
+- Filtering.
+- Sorting.
+- Authentication.
+- Authorization.
+- Error handling.
+- API documentation.
+- Rate limiting.
+
+Create OpenAPI documentation.
+
+==================================================
+30. TESTING STRATEGY
+==================================================
+
+Implement comprehensive testing.
+
+UNIT TESTING:
+- Utility functions.
+- Business logic.
+- Validation.
+- Mathematical checking.
+- Mastery calculations.
+
+INTEGRATION TESTING:
+- Authentication.
+- Database.
+- API endpoints.
+- Gemini integration.
+- Agent orchestration.
+- File upload.
+- Role permissions.
+
+END-TO-END TESTING:
+- Student registration.
+- Student login.
+- Upload solution.
+- AI evaluation.
+- Misconception detection.
+- Tutor interaction.
+- Practice generation.
+- Progress update.
+- Parent report.
+- Teacher assignment.
+
+AI QUALITY TESTING:
+
+Create a curated test dataset containing:
+- Correct student answers.
+- Incorrect calculations.
+- Conceptual mistakes.
+- Ambiguous handwriting.
+- Incomplete answers.
+- Alternative valid solution methods.
+
+Evaluate:
+- Extraction accuracy.
+- Step evaluation accuracy.
+- Misconception precision.
+- Misconception recall.
+- Feedback correctness.
+- Question validity.
+- Retrieval quality.
+- Hallucination rate.
+
+Do not rely on visual demonstrations as proof of AI accuracy.
+
+==================================================
+31. DEPLOYMENT AND DEVOPS
+==================================================
+
+Prepare the project for deployment.
+
+Include:
+
+- Environment configuration.
+- Production build.
+- Database migrations.
+- Health endpoints.
+- Readiness checks.
+- Liveness checks.
+- Structured logs.
+- Error monitoring.
+- CI/CD workflow.
+- Containerization where supported.
+- Backup and recovery strategy.
+- Deployment documentation.
+
+Prepare deployment instructions for Google Cloud Run.
+
+Create:
+- README.md
+- .env.example
+- API documentation
+- Architecture documentation
+- Database documentation
+- Setup guide
+- Deployment guide
+- Testing guide
+- Security documentation
+
+Never include actual secrets in the repository.
+
+==================================================
+32. IMPLEMENTATION STRATEGY
+==================================================
+
+Implement the application in controlled phases.
+
+PHASE 1: FOUNDATION
+
+- Application structure.
+- Design system.
+- Authentication.
+- Role-based navigation.
+- Student dashboard.
+- Database connection.
+- Student profiles.
+
+PHASE 2: CORE AI INTELLIGENCE
+
+- Multimodal input.
+- Handwriting analysis.
+- Solution analyzer.
+- Misconception detection.
+- AI tutor.
+
+PHASE 3: PERSONALIZED LEARNING
+
+- Adaptive practice.
+- Knowledge graph.
+- Learning DNA.
+- Personalized study plans.
+- Mastery tracking.
+
+PHASE 4: EDUCATIONAL ECOSYSTEM
+
+- Assessments.
+- Content studio.
+- Parent portal.
+- Teacher portal.
+- Classroom intelligence.
+
+PHASE 5: PRODUCTION FEATURES
+
+- Institution portal.
+- Administration.
+- Subscriptions.
+- Analytics.
+- Security hardening.
+- Monitoring.
+- Testing.
+- Deployment.
+
+Prioritize a fully working end-to-end core learning workflow over superficial implementation of every feature.
+
+==================================================
+33. CRITICAL USER JOURNEY
+==================================================
+
+The following journey must work end-to-end.
+
+STEP 1:
+Student registers and creates a profile.
+
+STEP 2:
+Student selects grade, subject and learning goals.
+
+STEP 3:
+Student opens MindTrace AI workspace.
+
+STEP 4:
+Student uploads a handwritten mathematics solution.
+
+STEP 5:
+Gemini analyzes the handwriting and extracts the solution.
+
+STEP 6:
+Solution Analyzer checks every step.
+
+STEP 7:
+Misconception Agent investigates the incorrect step using historical evidence.
+
+STEP 8:
+Knowledge Graph Agent retrieves prerequisite concepts.
+
+STEP 9:
+Personalized Tutor explains the misunderstanding.
+
+STEP 10:
+Practice Generator creates targeted questions.
+
+STEP 11:
+Student attempts new questions.
+
+STEP 12:
+Learning Intelligence evaluates the new evidence.
+
+STEP 13:
+Student mastery and learning history are updated.
+
+STEP 14:
+Dashboard reflects the actual improvement.
+
+This workflow is the primary acceptance criterion.
+
+==================================================
+34. UI PAGES TO IMPLEMENT
+==================================================
+
+PUBLIC PAGES:
+- Landing page.
+- Product overview.
+- Features.
+- Pricing.
+- About.
+- Contact.
+- Login.
+- Registration.
+- Privacy policy.
+- Terms and conditions.
+
+STUDENT:
+- Dashboard.
+- AI tutor.
+- Solution analyzer.
+- Practice.
+- Assessments.
+- Learning path.
+- Knowledge graph.
+- Learning DNA.
+- Progress analytics.
+- Content studio.
+- Personal textbook.
+- Study planner.
+- Profile.
+- Settings.
+
+PARENT:
+- Dashboard.
+- Child profiles.
+- Progress reports.
+- Learning goals.
+- Notifications.
+- Settings.
+
+TEACHER:
+- Dashboard.
+- Classes.
+- Students.
+- Assignments.
+- Assessment builder.
+- Grading.
+- Classroom intelligence.
+- Reports.
+
+INSTITUTION:
+- Dashboard.
+- Campuses.
+- Teachers.
+- Students.
+- Classes.
+- Curriculum.
+- Analytics.
+- Organization settings.
+
+SUPER ADMIN:
+- Platform dashboard.
+- User management.
+- Institution management.
+- AI operations.
+- Model configuration.
+- Usage analytics.
+- Subscriptions.
+- Audit logs.
+- Platform settings.
+
+==================================================
+35. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The completed application must satisfy these conditions.
+
+1. Application starts without build errors.
+2. Main routes render correctly.
+3. Responsive design works on mobile, tablet and desktop.
+4. Authentication works with a real configured provider.
+5. Role-based access is enforced.
+6. Database persistence works.
+7. Gemini integration works using secure server-side credentials.
+8. AI responses follow validated structured schemas.
+9. Student can upload a solution.
+10. Solution analysis produces step-level feedback.
+11. Misconception detection records supporting evidence.
+12. Tutor produces personalized explanations.
+13. Practice questions are generated and validated.
+14. Assessment results persist.
+15. Learning analytics reflect actual stored data.
+16. Parent and teacher permissions are enforced.
+17. Errors are visible and handled gracefully.
+18. No critical action is represented by a nonfunctional button.
+19. Application has documented setup and deployment instructions.
+20. Security and privacy controls are implemented.
+
+==================================================
+36. HOW YOU MUST WORK
+==================================================
+
+Before implementing:
+
+1. Inspect the available development environment.
+2. Determine supported frameworks and runtime.
+3. Design the folder structure.
+4. Define core data models.
+5. Define the application architecture.
+6. Identify which integrations require credentials.
+7. Create a phased implementation plan.
+
+Then start building.
+
+Do not stop after generating a plan.
+
+Do not respond with only an architecture proposal.
+
+Implement the application.
+
+When a requirement cannot be implemented in the current environment, explain the limitation and implement the closest honest, extensible solution.
+
+After implementation:
+
+- Run the build.
+- Resolve TypeScript errors.
+- Resolve runtime errors.
+- Test the critical user journey.
+- Verify database operations.
+- Verify AI integration.
+- Verify authentication and authorization.
+- Check responsive layouts.
+- Provide a concise implementation report.
+
+FINAL PRODUCT EXPECTATION:
+
+Deliver a professional, scalable, secure and genuinely functional MindTrace AI application.
+
+It should look like a serious commercial EdTech SaaS product, not a student hackathon prototype.
+
+The signature experience must demonstrate:
+
+"MindTrace understands the student's thinking, discovers the underlying misconception, provides personalized intervention and verifies actual learning improvement."
+
+Build with quality, explainability, reliability and educational value as the highest priorities.

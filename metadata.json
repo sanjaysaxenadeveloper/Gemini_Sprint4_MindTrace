@@ -1,0 +1,6 @@
+{
+  "name": "MindTrace AI",
+  "description": "Agentic AI-powered personalized learning ecosystem that analyzes student reasoning, detects conceptual misconceptions, adapts learning paths, and verifies conceptual mastery.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
