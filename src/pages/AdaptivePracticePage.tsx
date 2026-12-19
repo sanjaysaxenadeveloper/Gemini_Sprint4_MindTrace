@@ -11,6 +11,7 @@ import {
   findConceptById,
 } from '../shared/curriculum.ts';
 import { MathText } from '../components/MathText.tsx';
+import { CoachmarkBeacon } from '../components/StudentTourGuide.tsx';
 
 type Difficulty = 'beginner' | 'easy' | 'intermediate' | 'advanced' | 'expert';
 type QuestionType = 'mcq' | 'numerical' | 'short_answer' | 'conceptual';
@@ -265,16 +266,29 @@ export function AdaptivePracticePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-          Adaptive Practice & Misconception Verification Engine
-        </h1>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            Adaptive Practice & Misconception Verification Engine
+          </h1>
+          <CoachmarkBeacon
+            id="practice-verify-tip"
+            number={1}
+            align="left"
+            title="How Misconceptions Become Verified Resolved"
+            explanation="Select a target concept (or click 'Practice Targeted Remedy' from your Dashboard), rate your self-confidence honestly, and complete the 4-question set."
+            tip="Achieving ≥75% accuracy with minimal hints automatically updates your Concept Mastery and marks targeted misconceptions as Resolved."
+          />
+        </div>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
           Generates non-repetitive, validated questions calibrated to your concept mastery and detected misconceptions.
         </p>
       </div>
 
       {/* Configuration Deck */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+      <div
+        data-tour="tour-practice-deck"
+        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+      >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Subject</label>

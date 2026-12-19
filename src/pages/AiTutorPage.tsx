@@ -17,6 +17,7 @@ import { useApp } from '../context/AppContext.tsx';
 import { apiFetch, db, handleFirestoreError, OperationType } from '../lib/firebase.ts';
 import { makeSafeId } from '../lib/firestoreRepo.ts';
 import { MathText } from '../components/MathText.tsx';
+import { CoachmarkBeacon } from '../components/StudentTourGuide.tsx';
 
 type TutorMode =
   | 'socratic'
@@ -309,13 +310,25 @@ export function AiTutorPage() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left Column: 10 Pedagogical Modes & History */}
       <div className="lg:col-span-4 space-y-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Pedagogical Mode (10 Modes)</h2>
+        <div
+          data-tour="tour-tutor-modes"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Pedagogical Mode (10 Modes)</h2>
+              <CoachmarkBeacon
+                id="tutor-modes-tip"
+                number={1}
+                align="left"
+                title="Picking the Right Teaching Style"
+                explanation="Socratic Tutor asks guiding questions so you solve problems yourself. Switch to ELI10 for everyday analogies, Exam Prep for CBSE/ICSE step-marking tips, or Voice Mode for spoken audio."
+              />
+            </div>
             <button
               type="button"
               onClick={handleNewSession}
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" /> New Chat
             </button>

@@ -24,11 +24,14 @@ import {
   Target,
   AlertCircle,
   CheckCircle2,
+  Compass,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { seedDemonstrationWorkspace } from '../lib/firestoreRepo.ts';
 import { UI_COPY } from '../lib/i18n.ts';
 import { CURRICULUM_CONCEPTS } from '../shared/curriculum.ts';
+import { CoachmarkBeacon, useTour } from '../components/StudentTourGuide.tsx';
 
 export function StudentDashboard({ viewMode = 'dashboard' }: { viewMode?: 'dashboard' | 'analytics' | 'profile' }) {
   const {
@@ -46,6 +49,14 @@ export function StudentDashboard({ viewMode = 'dashboard' }: { viewMode?: 'dashb
     updateProfile,
     updatePrivate,
   } = useApp();
+  const {
+    startTour,
+    coachmarksEnabled,
+    toggleCoachmarks,
+    tourCompleted,
+    welcomeDismissed,
+    dismissWelcome,
+  } = useTour();
 
   const [seeding, setSeeding] = useState(false);
   const [profileSavedMsg, setProfileSavedMsg] = useState('');
@@ -265,17 +276,71 @@ export function StudentDashboard({ viewMode = 'dashboard' }: { viewMode?: 'dashb
 
   return (
     <div className="space-y-6">
+      {/* Non-blocking Guided Tour & Coachmarks Welcome Strip for Students */}
+      {viewMode === 'dashboard' && !welcomeDismissed && (
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {tourCompleted
+                  ? 'Replay the Interactive Student Tour or Toggle Coachmarks Anytime'
+                  : 'New to MindTrace AI? Take the 60-Second Interactive Student Tour'}
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                Discover how step-by-step solution checks, prerequisite concept graphs, and Socratic hints work together—or click any <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">Tip</span> button on a card.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => startTour(0)}
+              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap"
+            >
+              Start Guided Tour
+            </button>
+            <button
+              type="button"
+              onClick={toggleCoachmarks}
+              className="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
+            >
+              {coachmarksEnabled ? 'Hide Tip Beacons' : 'Show Tip Beacons'}
+            </button>
+            <button
+              type="button"
+              onClick={dismissWelcome}
+              className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-md"
+              aria-label="Dismiss tour banner"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            {profile?.grade} · {profile?.schoolName} · Plan: {profile?.planTier?.toUpperCase()}
+            {profile?.grade} · {profile?.schoolName}
           </p>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {viewMode === 'analytics'
-              ? 'Comprehensive Learning & Mastery Analytics'
-              : `${copy.welcomeBack}, ${profile?.displayName}`}
-          </h1>
+          <div className="flex flex-wrap items-center gap-2.5 mt-0.5">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+              {viewMode === 'analytics'
+                ? 'Comprehensive Learning & Mastery Analytics'
+                : `${copy.welcomeBack}, ${profile?.displayName}`}
+            </h1>
+            <CoachmarkBeacon
+              id="dash-kpis"
+              number={1}
+              align="left"
+              title="Mastery vs. Exam Marks"
+              explanation="Concept Mastery (%) updates from your step-by-step reasoning and hint independence—not just lucky guesses on MCQs."
+              tip="Aim for ≥70% Mastery to unlock Proficient status on your Knowledge Graph."
+            />
+          </div>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
             Goal: {profile?.academicGoal}
           </p>
@@ -295,7 +360,7 @@ export function StudentDashboard({ viewMode = 'dashboard' }: { viewMode?: 'dashb
       </div>
 
       {/* Primary KPI Grid (Single-Elevation, Tabular Numerals) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div data-tour="tour-dashboard-kpis" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
           <p className="text-xs text-slate-500 dark:text-slate-400">{copy.masteryLabel}</p>
           <p className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
@@ -339,7 +404,20 @@ export function StudentDashboard({ viewMode = 'dashboard' }: { viewMode?: 'dashb
 
       {/* Quick Actions Strip */}
       {viewMode === 'dashboard' && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+        <div data-tour="tour-dashboard-actions" className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Quick Launch Learning Tools
+            </span>
+            <CoachmarkBeacon
+              id="dash-tools"
+              number={2}
+              align="right"
+              title="Where to Start Your Study Session"
+              explanation="Start with 'Upload Solution' when checking homework steps, 'Ask AI Tutor' when stuck on a concept, or 'My Textbook' to ask page-cited questions from your own PDF/notes."
+            />
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
           {[
             { to: '/app/analyzer', label: 'Upload Solution', icon: FileSearch },
             { to: '/app/tutor', label: 'Ask AI Tutor', icon: MessageSquare },
@@ -364,6 +442,7 @@ export function StudentDashboard({ viewMode = 'dashboard' }: { viewMode?: 'dashb
               </Link>
             );
           })}
+          </div>
         </div>
       )}
 
@@ -441,10 +520,19 @@ export function StudentDashboard({ viewMode = 'dashboard' }: { viewMode?: 'dashb
       {/* Misconception Intelligence & Personalized Study Roadmap */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-              Misconception Detection Ledger
-            </h2>
+          <div className="flex items-center justify-between mb-4 gap-2">
+            <div className="flex items-center gap-2">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                Misconception Detection Ledger
+              </h2>
+              <CoachmarkBeacon
+                id="dash-misconceptions"
+                number={3}
+                align="left"
+                title="Longitudinal Misconception Lifecycle"
+                explanation="One isolated mistake is only marked 'Suspected' or 'Under Investigation'. Repeated patterns confirm a misconception, and scoring ≥75% in Adaptive Practice flips it to 'Resolved'."
+              />
+            </div>
             <Link to="/app/analyzer" className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
               Submit Work
             </Link>

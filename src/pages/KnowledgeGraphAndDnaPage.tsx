@@ -12,6 +12,7 @@ import {
   type ConceptNode,
 } from '../shared/curriculum.ts';
 import { MathText } from '../components/MathText.tsx';
+import { CoachmarkBeacon } from '../components/StudentTourGuide.tsx';
 
 interface DnaReportResponse {
   executiveSummary: string;
@@ -134,11 +135,24 @@ export function KnowledgeGraphAndDnaPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Interactive Visual Graph Canvas */}
-          <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-            <div className="text-xs text-slate-500 dark:text-slate-400 mb-4 flex flex-wrap items-center gap-4">
-              <span>● ≥70% Proficient/Mastered</span>
-              <span>▲ 45–69% Learning</span>
-              <span>◆ &lt;45% Foundation Needed / Unassessed</span>
+          <div
+            data-tour="tour-knowledge-graph"
+            className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"
+          >
+            <div className="text-xs text-slate-500 dark:text-slate-400 mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-4">
+                <span>● ≥70% Proficient/Mastered</span>
+                <span>▲ 45–69% Learning</span>
+                <span>◆ &lt;45% Foundation Needed / Unassessed</span>
+              </div>
+              <CoachmarkBeacon
+                id="graph-prereqs"
+                number={1}
+                align="right"
+                title="Tracing Upstream Foundations"
+                explanation="Dashed lines connect earlier chapters to advanced topics. Click any chapter to inspect its required prerequisites on the right panel."
+                tip="If an advanced topic feels difficult, practice any prerequisite below 65% first."
+              />
             </div>
 
             <div className="space-y-3">

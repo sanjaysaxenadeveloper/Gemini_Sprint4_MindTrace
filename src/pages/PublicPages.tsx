@@ -3,9 +3,48 @@ import { Link, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowRight, Check, BookOpen, GitBranch, Brain, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, GitBranch, Brain, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { MathText } from '../components/MathText.tsx';
+
+const STUDENT_LOOP_STAGES = [
+  {
+    step: '01',
+    title: 'Capture Handwritten, Typed, or Spoken Work',
+    summary:
+      'Snap a photo of your notebook, record a voice explanation in English, Hindi, or Hinglish, or type equations step-by-step.',
+    mechanism:
+      'Multimodal OCR + Speech-to-Text + deterministic mathjs symbolic checks inspect every line rather than just the final answer.',
+    outcome: 'Pinpoints the exact first step where reasoning drifted and separates careless slips from conceptual gaps.',
+  },
+  {
+    step: '02',
+    title: 'Trace Root Causes on Your Knowledge Graph',
+    summary:
+      'See whether a struggle in Class 10 Quadratics or Electricity actually comes from an earlier Class 7–8 foundation.',
+    mechanism:
+      'Traverses upstream prerequisite dependencies across Mathematics and Science and tracks misconception hypotheses over time.',
+    outcome: 'Prevents frustration by repairing missing foundations before pushing harder problems.',
+  },
+  {
+    step: '03',
+    title: 'Learn with Socratic Hints & Interactive Coachmarks',
+    summary:
+      'Switch across 10 AI Tutor modes—Socratic, Explain Like I’m 10, Visual Analogy, Exam Prep, or spoken WAV audio.',
+    mechanism:
+      'Guided workspace coachmarks explain every tool while Socratic prompts nudge you to discover the next step yourself.',
+    outcome: 'Builds independent problem-solving confidence without spoiling homework answers.',
+  },
+  {
+    step: '04',
+    title: 'Verify Mastery & Close Misconceptions',
+    summary:
+      'Complete short, targeted adaptive practice sets and rubric-graded mock exams calibrated to your confidence.',
+    mechanism:
+      'Requires verified independent accuracy on follow-up problems before marking a tracked misconception as Resolved.',
+    outcome: 'Delivers lasting conceptual retention visible on your dashboard and optional parent/teacher summaries.',
+  },
+] as const;
 
 const ContactFormSchema = z.object({
   fullName: z.string().min(2, 'Please enter your full name (at least 2 characters).').max(100),
@@ -21,6 +60,7 @@ export function PublicPages() {
   const { pathname } = useLocation();
   const { signIn, authError, firebaseUser } = useApp();
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
 
   const {
     register,
@@ -68,12 +108,6 @@ export function PublicPages() {
               className="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Capabilities
-            </Link>
-            <Link
-              to="/pricing"
-              className="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              Pricing
             </Link>
             <Link
               to="/about"
@@ -218,12 +252,12 @@ export function PublicPages() {
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   )}
-                  <Link
-                    to="/pricing"
+                  <a
+                    href="#student-journey"
                     className="px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors whitespace-nowrap"
                   >
-                    Compare Plans & Quotas
-                  </Link>
+                    Explore Student Tour & Workflow
+                  </a>
                 </div>
               </div>
 
@@ -392,81 +426,125 @@ export function PublicPages() {
             </div>
           </section>
 
-          {/* 3. PRICING & QUOTA MATRIX */}
-          <section id="pricing" className="max-w-7xl mx-auto px-6 py-16">
+          {/* 3. INTERACTIVE STUDENT LEARNING LOOP */}
+          <section id="student-journey" className="max-w-7xl mx-auto px-6 py-16">
             <div className="max-w-2xl mb-10">
               <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-2">
-                Transparent SaaS Plans
+                Guided Student Experience · Built-In Coachmarks & Interactive Tour
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                Structured plans for individual learners, families, and academic institutions.
+                How students go from confusion to verified mastery in four guided stages.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">For self-paced learners</p>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1">Free Foundation</h3>
-                  <p className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-4">
-                    ₹0 <span className="text-sm font-sans font-normal text-slate-500">/ month</span>
-                  </p>
-                  <ul className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> 15 multimodal solution analyses / day</li>
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> Core Socratic & Multilingual Tutor</li>
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> Prerequisite Knowledge Graph & Basic Tests</li>
-                  </ul>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void signIn()}
-                  className="mt-8 w-full py-2.5 px-4 text-sm font-medium text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
-                >
-                  Start Free Account
-                </button>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              <div className="lg:col-span-5 flex flex-col gap-2.5">
+                {STUDENT_LOOP_STAGES.map((stage, idx) => {
+                  const isActive = idx === activeStageIdx;
+                  return (
+                    <button
+                      key={stage.step}
+                      type="button"
+                      onClick={() => setActiveStageIdx(idx)}
+                      className={`text-left p-4 rounded-xl border transition-colors ${
+                        isActive
+                          ? 'bg-white dark:bg-slate-900 border-indigo-600 dark:border-indigo-400'
+                          : 'bg-white/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-900'
+                      }`}
+                    >
+                      <div className="text-xs font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
+                        Stage {stage.step}
+                      </div>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
+                        {stage.title}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="bg-white dark:bg-slate-900 border-2 border-indigo-600 rounded-xl p-6 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">For board & competitive mastery</p>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1">Premium Scholar</h3>
-                  <p className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-4">
-                    ₹499 <span className="text-sm font-sans font-normal text-slate-500">/ month</span>
-                  </p>
-                  <ul className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> 150 daily AI analyses, Voice Tutor & Audio Lessons</li>
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> Personal Textbook RAG with page citations</li>
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> Learning DNA reports & Authorized Parent Portal</li>
-                  </ul>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void signIn()}
-                  className="mt-8 w-full py-2.5 px-4 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors"
-                >
-                  Start 14-Day Trial Boundary
-                </button>
-              </div>
+              <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 text-xs font-medium">
+                      <Compass className="w-4 h-4" />
+                      <span>Stage {STUDENT_LOOP_STAGES[activeStageIdx].step} of 04 · Interactive Walkthrough</span>
+                    </div>
+                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                      Coachmarks Included Inside Workspace
+                    </span>
+                  </div>
 
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">For schools & coaching institutes</p>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1">Institution Enterprise</h3>
-                  <p className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-4">
-                    Custom <span className="text-sm font-sans font-normal text-slate-500">/ campus</span>
-                  </p>
-                  <ul className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> Tenant-isolated Teacher & Campus Admin portals</li>
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> Rubric grading with mandatory educator override</li>
-                    <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> Batch misconception heatmaps & CSV/JSON exports</li>
-                  </ul>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                      {STUDENT_LOOP_STAGES[activeStageIdx].title}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                      {STUDENT_LOOP_STAGES[activeStageIdx].summary}
+                    </p>
+                  </div>
+
+                  <div className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-b border-slate-200 dark:border-slate-800 text-sm">
+                    <div className="py-3.5">
+                      <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        How MindTrace Works Under the Hood
+                      </div>
+                      <p className="text-slate-800 dark:text-slate-200 mt-1">
+                        {STUDENT_LOOP_STAGES[activeStageIdx].mechanism}
+                      </p>
+                    </div>
+                    <div className="py-3.5">
+                      <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Measurable Student Benefit
+                      </div>
+                      <p className="text-slate-800 dark:text-slate-200 mt-1">
+                        {STUDENT_LOOP_STAGES[activeStageIdx].outcome}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <Link
-                  to="/contact"
-                  className="mt-8 w-full py-2.5 px-4 text-center text-sm font-medium text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
-                >
-                  Request Campus Deployment
-                </Link>
+
+                <div className="pt-6 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={activeStageIdx === 0}
+                      onClick={() => setActiveStageIdx((i) => Math.max(0, i - 1))}
+                      className="px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-lg disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      Previous Stage
+                    </button>
+                    <button
+                      type="button"
+                      disabled={activeStageIdx === STUDENT_LOOP_STAGES.length - 1}
+                      onClick={() =>
+                        setActiveStageIdx((i) => Math.min(STUDENT_LOOP_STAGES.length - 1, i + 1))
+                      }
+                      className="px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-lg disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      Next Stage
+                    </button>
+                  </div>
+
+                  {firebaseUser ? (
+                    <Link
+                      to="/app/dashboard"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors"
+                    >
+                      Open Workspace & Guided Tour
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void signIn()}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors"
+                    >
+                      Sign In for Interactive Tour
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </section>
@@ -603,7 +681,7 @@ export function PublicPages() {
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/overview" className="hover:text-slate-900 dark:hover:text-white">Overview</Link>
-            <Link to="/pricing" className="hover:text-slate-900 dark:hover:text-white">Pricing</Link>
+            <Link to="/features" className="hover:text-slate-900 dark:hover:text-white">Capabilities</Link>
             <Link to="/privacy" className="hover:text-slate-900 dark:hover:text-white">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-slate-900 dark:hover:text-white">Terms & Conditions</Link>
             <a href="/api/v1/openapi.json" target="_blank" rel="noreferrer" className="hover:text-slate-900 dark:hover:text-white">

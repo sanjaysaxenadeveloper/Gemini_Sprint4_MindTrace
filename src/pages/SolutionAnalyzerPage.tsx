@@ -18,6 +18,7 @@ import { apiFetch, db, handleFirestoreError, OperationType } from '../lib/fireba
 import { makeSafeId } from '../lib/firestoreRepo.ts';
 import { computeUpdatedMastery, findConceptById } from '../shared/curriculum.ts';
 import { MathText } from '../components/MathText.tsx';
+import { CoachmarkBeacon } from '../components/StudentTourGuide.tsx';
 
 interface OrchestratedResponse {
   analysis: {
@@ -435,13 +436,25 @@ export function SolutionAnalyzerPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-          Multimodal Solution Analyzer & Misconception Inspector
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Upload handwritten notebook work, capture via camera, speak your reasoning, or type mathematical steps. MindTrace verifies every step and tracks underlying conceptual gaps.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+              Multimodal Solution Analyzer & Misconception Inspector
+            </h1>
+            <CoachmarkBeacon
+              id="analyzer-guide"
+              number={1}
+              align="left"
+              title="How Step-by-Step Verification Works"
+              explanation="Write every intermediate line of your solution (or upload a clear notebook photo). MindTrace checks both mathematical equivalence (mathjs) and conceptual reasoning to highlight the exact first step where an error occurred."
+              tip="Not sure what to test first? Click one of the Diagnostic Examples below!"
+            />
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Upload handwritten notebook work, capture via camera, speak your reasoning, or type mathematical steps. MindTrace verifies every step and tracks underlying conceptual gaps.
+          </p>
+        </div>
       </div>
 
       {/* Diagnostic Presets for Quick Testing */}
@@ -467,7 +480,10 @@ export function SolutionAnalyzerPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Zone: Multimodal Input Engine */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+        <div
+          data-tour="tour-analyzer-input"
+          className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+        >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
               {(['Mathematics', 'Science'] as const).map((subj) => (

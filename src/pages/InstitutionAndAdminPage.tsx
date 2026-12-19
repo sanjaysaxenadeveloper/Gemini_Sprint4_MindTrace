@@ -16,7 +16,7 @@ import {
   AlertCircle,
   Building2,
   CheckCircle2,
-  CreditCard,
+  Layers,
   ShieldCheck,
   Sliders,
   Users,
@@ -252,8 +252,7 @@ export function InstitutionAndAdminPage({
 
   const handleAdminUpdateUser = async (
     targetUser: UserProfileDoc,
-    nextRole: UserRole,
-    nextTier: 'free' | 'premium' | 'institution'
+    nextRole: UserRole
   ) => {
     if (!firebaseUser || !profile) return;
     setErrorMsg(null);
@@ -261,7 +260,6 @@ export function InstitutionAndAdminPage({
     try {
       await updateDoc(doc(db, 'users', targetUser.uid), {
         role: nextRole,
-        planTier: nextTier,
         updatedAt: serverTimestamp(),
       });
       await logAuditEvent({
@@ -270,9 +268,9 @@ export function InstitutionAndAdminPage({
         action: 'admin_user_privilege_update',
         targetType: 'users',
         targetId: targetUser.uid,
-        summary: `Updated ${targetUser.displayName} to role=${nextRole}, planTier=${nextTier}`,
+        summary: `Updated ${targetUser.displayName} to role=${nextRole}`,
       });
-      setNotice(`Updated ${targetUser.displayName} (${nextRole} · ${nextTier}).`);
+      setNotice(`Updated ${targetUser.displayName} (${nextRole}).`);
       await loadSuperAdminConsole();
     } catch (err) {
       handleFirestoreError(err, OperationType.UPDATE, `users/${targetUser.uid}`);
@@ -369,9 +367,9 @@ export function InstitutionAndAdminPage({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-            <div className="text-xs text-slate-500 dark:text-slate-400">Curriculum Board &amp; Plan</div>
+            <div className="text-xs text-slate-500 dark:text-slate-400">Curriculum Board</div>
             <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
-              {instForm.board} · {instForm.planTier.toUpperCase()}
+              {instForm.board} Aligned
             </div>
           </div>
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
@@ -608,7 +606,7 @@ export function InstitutionAndAdminPage({
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-                Free Tier Daily AI Request Ceiling
+                Daily AI Diagnostic Rate Limit (per Learner)
               </label>
               <input
                 type="number"
@@ -689,47 +687,47 @@ export function InstitutionAndAdminPage({
           </button>
         </section>
 
-        {/* Monetization & Payment Gateway Integration Boundary */}
+        {/* Role Distribution & DPDP Data Governance */}
         <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
           <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
             <h2 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-              Subscription Tiers &amp; Billing Boundary
+              <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              Role Distribution &amp; Data Governance
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Quota enforcement &amp; external payment gateway webhook contract
+              Active RBAC portal distribution &amp; zero-trust privacy safeguards
             </p>
           </div>
 
           <div className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
             <div className="py-2.5 first:pt-0">
-              <div className="font-semibold text-slate-900 dark:text-white">
-                Free Learner Tier ({allUsers.filter((u) => u.planTier === 'free').length} users)
+              <div className="font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
+                Student Workspaces ({allUsers.filter((u) => u.role === 'student').length} accounts)
               </div>
               <div className="text-slate-500 dark:text-slate-400 mt-0.5">
-                {platformConfig.freeDailyAiLimit} daily AI diagnostics · Core Knowledge Graph · Public Mock Exams
+                Full access to Solution Analyzer, 10-Mode Tutor, Knowledge Graph, Textbook RAG &amp; Guided Tour
               </div>
             </div>
             <div className="py-2.5">
-              <div className="font-semibold text-slate-900 dark:text-white">
-                MindTrace Pro Student ({allUsers.filter((u) => u.planTier === 'premium').length} users)
+              <div className="font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
+                Guardian &amp; Family Portals ({allUsers.filter((u) => u.role === 'parent').length} accounts)
               </div>
               <div className="text-slate-500 dark:text-slate-400 mt-0.5">
-                Unlimited Multimodal Solution Diagnostics · Voice WAV Tutor · Personal Textbook Vector RAG
+                Consent-linked ward mastery digests with instant student/parent revocation
               </div>
             </div>
             <div className="py-2.5 last:pb-0">
-              <div className="font-semibold text-slate-900 dark:text-white">
-                Institution Campus License ({allUsers.filter((u) => u.planTier === 'institution').length} users)
+              <div className="font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
+                Educator &amp; Institution Consoles ({allUsers.filter((u) => u.role === 'teacher' || u.role === 'institution_admin').length} accounts)
               </div>
               <div className="text-slate-500 dark:text-slate-400 mt-0.5">
-                Multi-Campus Cohort Heatmaps · Educator Score Overrides · Dedicated Tenant Isolation
+                Tenant-isolated cohort misconception heatmaps &amp; human-in-the-loop grade overrides
               </div>
             </div>
           </div>
 
           <p className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3">
-            Integration Boundary Note: Live card/UPI charge capture is intentionally isolated behind an external Razorpay / Stripe webhook adapter (<span className="font-mono">POST /api/v1/webhooks/billing</span>). Plan entitlements below are managed directly via Super Admin RBAC assignments without storing payment instruments.
+            Privacy Architecture: Student PII resides exclusively in owner-isolated <span className="font-mono">/users/&#123;uid&#125;/private/info</span> subcollections, and all server-side Gemini Interactions run with <span className="font-mono">store: false</span>.
           </p>
         </section>
       </div>
@@ -740,7 +738,7 @@ export function InstitutionAndAdminPage({
           <div>
             <h2 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-              RBAC User Directory &amp; Entitlement Control ({allUsers.length})
+              RBAC User Directory &amp; Role Control ({allUsers.length})
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Privilege changes are enforced immediately by Firestore rules and recorded in the immutable audit log
@@ -758,8 +756,7 @@ export function InstitutionAndAdminPage({
                   <th className="py-2 pr-4 font-medium">Name &amp; UID</th>
                   <th className="py-2 pr-4 font-medium">Grade &amp; Tenant</th>
                   <th className="py-2 pr-4 font-medium">XP</th>
-                  <th className="py-2 pr-4 font-medium">Role</th>
-                  <th className="py-2 pr-4 font-medium">Plan Tier</th>
+                  <th className="py-2 pr-4 font-medium">Assigned Role</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -779,7 +776,7 @@ export function InstitutionAndAdminPage({
                       <select
                         value={u.role}
                         onChange={(e) =>
-                          void handleAdminUpdateUser(u, e.target.value as UserRole, u.planTier)
+                          void handleAdminUpdateUser(u, e.target.value as UserRole)
                         }
                         className="px-2 py-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
                       >
@@ -788,23 +785,6 @@ export function InstitutionAndAdminPage({
                         <option value="teacher">teacher</option>
                         <option value="institution_admin">institution_admin</option>
                         <option value="super_admin">super_admin</option>
-                      </select>
-                    </td>
-                    <td className="py-2.5 pr-4">
-                      <select
-                        value={u.planTier}
-                        onChange={(e) =>
-                          void handleAdminUpdateUser(
-                            u,
-                            u.role,
-                            e.target.value as UserProfileDoc['planTier']
-                          )
-                        }
-                        className="px-2 py-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
-                      >
-                        <option value="free">free</option>
-                        <option value="premium">premium</option>
-                        <option value="institution">institution</option>
                       </select>
                     </td>
                   </tr>

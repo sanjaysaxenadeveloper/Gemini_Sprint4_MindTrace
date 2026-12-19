@@ -57,7 +57,7 @@ export default function App() {
             <Route path="/" element={<PublicPages />} />
             <Route path="/overview" element={<PublicPages />} />
             <Route path="/features" element={<PublicPages />} />
-            <Route path="/pricing" element={<PublicPages />} />
+            <Route path="/pricing" element={<Navigate to="/features" replace />} />
             <Route path="/about" element={<PublicPages />} />
             <Route path="/contact" element={<PublicPages />} />
             <Route path="/login" element={<PublicPages />} />

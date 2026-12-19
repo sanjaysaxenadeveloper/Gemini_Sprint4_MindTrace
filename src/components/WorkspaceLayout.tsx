@@ -22,11 +22,14 @@ import {
   Users,
   X,
   ClipboardCheck,
+  Compass,
   Dna,
+  HelpCircle,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { UI_COPY, type SupportedLanguage } from '../lib/i18n.ts';
 import type { UserRole } from '../lib/firestoreRepo.ts';
+import { TourProvider, useTour } from './StudentTourGuide.tsx';
 
 interface NavItem {
   to: string;
@@ -36,6 +39,14 @@ interface NavItem {
 }
 
 export function WorkspaceLayout({ children }: { children: ReactNode }) {
+  return (
+    <TourProvider>
+      <WorkspaceLayoutInner>{children}</WorkspaceLayoutInner>
+    </TourProvider>
+  );
+}
+
+function WorkspaceLayoutInner({ children }: { children: ReactNode }) {
   const {
     profile,
     privateInfo,
@@ -48,6 +59,7 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
     updateProfile,
     logOut,
   } = useApp();
+  const { startTour, coachmarksEnabled, toggleCoachmarks } = useTour();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [onboardingGrade, setOnboardingGrade] = useState(profile?.grade || 'Class 10');
@@ -267,7 +279,34 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div data-tour="tour-header-controls" className="flex items-center gap-2 shrink-0">
+            {(activeRole === 'student' || activeRole === 'super_admin') && (
+              <>
+                <button
+                  type="button"
+                  onClick={toggleCoachmarks}
+                  className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                    coachmarksEnabled
+                      ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
+                      : 'text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                  title="Toggle contextual page coachmarks"
+                >
+                  <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>{coachmarksEnabled ? 'Coachmarks: On' : 'Coachmarks: Off'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => startTour(0)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Compass className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                  <span>Tour Guide</span>
+                </button>
+              </>
+            )}
+
             <div className="hidden sm:flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
               {(['en', 'hi', 'hinglish'] as SupportedLanguage[]).map((lang) => (
                 <button
